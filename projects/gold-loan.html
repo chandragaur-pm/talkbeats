@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gold Loan origination prototype — Talkbeats</title>
+<meta name="description" content="Clickable prototypes for a gold loan origination platform: customer, branch and field journeys.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#101B3D">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Gold Loan Journey Prototypes">
+<meta property="og:description" content="Customer, branch and field team journeys for a gold loan origination platform. Concept prototype.">
+
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+CiAgPHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNiIgZmlsbD0iIzEwMUIzRCIvPgogIDxwYXRoIGQ9Ik04IDloMTFhNSA1IDAgMCAxIDAgMTBoLTV2NEg4Vjl6IiBmaWxsPSIjQzc5QTJCIi8+CiAgPGNpcmNsZSBjeD0iMjIuNSIgY3k9IjIyLjUiIHI9IjMuNSIgZmlsbD0iIzJDNUNFNiIvPgo8L3N2Zz4K">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#2C5CE6; --blue-700:#1E42A8; --blue-50:#EEF3FE; --blue-100:#DCE6FD;
+  --navy:#101B3D; --navy-2:#1A2550; --navy-3:#243063;
+  --green:#3FA45B; --green-50:#E9F6ED; --green-700:#2C7943;
+  --amber:#E39A2B; --amber-50:#FDF3E3;
+  --red:#D2453B; --red-50:#FBEAE9;
+  --gold:#C79A2B; --gold-50:#FBF4E2;
+  --bg:#F4F6FA; --card:#FFFFFF; --line:#E2E7F0; --line-2:#EDF1F7;
+  --ink:#16213E; --ink-2:#38445F; --muted:#6B7688;
+  --r:8px; --r-lg:12px;
+  --sh:0 1px 2px rgba(16,27,61,.06), 0 4px 12px rgba(16,27,61,.06);
+  --sh-lg:0 18px 50px rgba(16,27,61,.20);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--navy);color:var(--ink);-webkit-font-smoothing:antialiased}
+button{font-family:inherit;cursor:pointer}
+input,select{font-family:inherit}
+
+/* ============ APP CHROME ============ */
+.appbar{display:flex;align-items:center;gap:20px;padding:12px 24px;background:var(--navy);border-bottom:1px solid rgba(255,255,255,.10);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:9px}
+.brand .mark{width:22px;height:22px;background:#fff;border-radius:3px;position:relative;flex-shrink:0}
+.brand .mark:after{content:"";position:absolute;inset:4px 4px auto auto;width:0;height:0;border-left:14px solid var(--navy);border-bottom:14px solid transparent}
+.brand b{color:#fff;font-size:15px;font-weight:600;letter-spacing:-.2px}
+.brand span{color:#8FA0C4;font-size:12.5px;padding-left:10px;margin-left:2px;border-left:1px solid rgba(255,255,255,.18)}
+.jtabs{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
+.jtab{background:transparent;border:1px solid rgba(255,255,255,.20);color:#C9D4EA;padding:7px 14px;border-radius:20px;font-size:12.5px;font-weight:500}
+.jtab:hover{border-color:rgba(255,255,255,.45);color:#fff}
+.jtab.on{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600}
+.jtab:focus-visible{outline:2px solid #fff;outline-offset:2px}
+
+.stage{padding:26px 24px 44px;background:linear-gradient(180deg,var(--navy) 0,#0B1330 100%);min-height:calc(100vh - 56px)}
+.stage-head{max-width:1240px;margin:0 auto 18px;display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.stage-head h1{color:#fff;font-size:18px;font-weight:600;letter-spacing:-.2px}
+.stage-head p{color:#8FA0C4;font-size:12.5px;margin-top:3px;max-width:640px;line-height:1.55}
+.viewtog{margin-left:auto;display:flex;background:rgba(255,255,255,.08);border-radius:8px;padding:3px}
+.viewtog button{background:transparent;border:0;color:#A9B7D4;padding:6px 13px;border-radius:6px;font-size:12px;font-weight:600}
+.viewtog button.on{background:#fff;color:var(--navy)}
+.wrap{max-width:1240px;margin:0 auto;display:flex;gap:26px;align-items:flex-start;justify-content:center;flex-wrap:wrap}
+
+/* side notes */
+.notes{width:250px;flex-shrink:0;color:#B6C3DD;font-size:12.2px;line-height:1.62}
+.notes h4{color:#fff;font-size:13px;font-weight:600;margin-bottom:9px;letter-spacing:-.1px}
+.notes ul{margin:0 0 14px 15px}
+.notes li{margin-bottom:7px}
+.notes .tag{display:inline-block;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.16);color:#D5DEEF;font-size:10.5px;font-weight:600;padding:3px 8px;border-radius:5px;margin:0 4px 5px 0}
+
+/* ============ DEVICE FRAMES ============ */
+.phone{width:392px;background:var(--bg);border-radius:34px;border:11px solid #0A1129;box-shadow:var(--sh-lg);overflow:hidden;flex-shrink:0}
+.phone .statusbar{background:#fff;padding:9px 20px 5px;display:flex;justify-content:space-between;font-size:11px;font-weight:600;color:var(--ink)}
+.pbody{height:660px;overflow-y:auto;background:var(--bg)}
+.browser{width:1000px;background:var(--bg);border-radius:12px;box-shadow:var(--sh-lg);overflow:hidden;flex-shrink:0}
+.chrome{background:#E9EDF4;padding:9px 14px;display:flex;align-items:center;gap:9px;border-bottom:1px solid #D7DEE9}
+.dots{display:flex;gap:6px}.dots i{width:10px;height:10px;border-radius:50%;display:block}
+.dots i:nth-child(1){background:#F0655A}.dots i:nth-child(2){background:#F3BE4F}.dots i:nth-child(3){background:#61C555}
+.urlbar{flex:1;background:#fff;border-radius:6px;padding:5px 12px;font-size:11.5px;color:var(--muted);border:1px solid #DDE3EC}
+.bbody{height:680px;overflow-y:auto;background:var(--bg)}
+
+/* ============ SHARED UI ============ */
+.pad{padding:18px}
+h2.scr{font-size:19px;font-weight:700;letter-spacing:-.35px;color:var(--ink);margin-bottom:5px;line-height:1.28}
+p.sub{font-size:12.8px;color:var(--muted);line-height:1.55;margin-bottom:16px}
+label.f{display:block;font-size:11px;font-weight:600;letter-spacing:.03em;color:var(--ink-2);text-transform:uppercase;margin:14px 0 6px}
+.inp{width:100%;padding:11px 13px;border:1.5px solid var(--line);border-radius:var(--r);font-size:14px;background:#fff;color:var(--ink)}
+.inp:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-50)}
+.inp[readonly]{background:#F7F9FC;color:var(--ink-2)}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:18px;padding:8px 14px;font-size:12.5px;font-weight:500;color:var(--ink-2)}
+.chip.on{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600}
+.chip:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.btn{width:100%;background:var(--blue);color:#fff;font-weight:600;font-size:14.5px;border:none;border-radius:var(--r);padding:13px;margin-top:18px;box-shadow:0 1px 2px rgba(44,92,230,.35)}
+.btn:hover{background:var(--blue-700)}
+.btn:disabled{background:#C8D2E4;box-shadow:none;cursor:not-allowed}
+.btn.green{background:var(--green);box-shadow:0 1px 2px rgba(63,164,91,.32)}
+.btn.green:hover{background:var(--green-700)}
+.btn.ghost{background:#fff;border:1.5px solid var(--line);color:var(--ink);box-shadow:none;margin-top:9px}
+.btn.ghost:hover{border-color:var(--blue);color:var(--blue);background:#fff}
+.btn.sm{width:auto;padding:8px 16px;font-size:12.5px;margin:0}
+.link{background:none;border:0;color:var(--blue);font-weight:600;font-size:12.5px;padding:0}
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:600;padding:3px 9px;border-radius:5px;letter-spacing:.02em}
+.b-green{background:var(--green-50);color:var(--green-700)}
+.b-blue{background:var(--blue-50);color:var(--blue-700)}
+.b-amber{background:var(--amber-50);color:#96631A}
+.b-red{background:var(--red-50);color:#9C2F27}
+.b-grey{background:#EEF1F6;color:var(--ink-2)}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:15px;box-shadow:var(--sh)}
+.rowline{display:flex;justify-content:space-between;align-items:center;font-size:12.8px;padding:9px 0;border-bottom:1px dashed var(--line)}
+.rowline:last-child{border-bottom:0}
+.rowline b{font-weight:600}
+.mono{font-family:'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums}
+.note{background:var(--blue-50);border:1px solid var(--blue-100);border-radius:var(--r);padding:11px 13px;font-size:11.8px;color:var(--blue-700);line-height:1.55;margin-top:12px}
+.warn{background:var(--amber-50);border:1px solid #F0DAB2;border-radius:var(--r);padding:11px 13px;font-size:11.8px;color:#8A5B15;line-height:1.55;margin-top:12px}
+.err{background:var(--red-50);border:1px solid #F0C9C5;border-radius:var(--r);padding:11px 13px;font-size:11.8px;color:#9C2F27;line-height:1.55;margin-top:12px}
+.ok{background:var(--green-50);border:1px solid #C4E5CE;border-radius:var(--r);padding:11px 13px;font-size:11.8px;color:var(--green-700);line-height:1.55;margin-top:12px}
+
+/* progress */
+.prog{display:flex;gap:4px;padding:0 18px 2px}
+.prog i{flex:1;height:3px;border-radius:2px;background:var(--line)}
+.prog i.on{background:var(--blue)}
+
+/* value card */
+.valuecard{background:linear-gradient(135deg,var(--navy) 0,var(--navy-3) 100%);border-radius:var(--r-lg);padding:17px;color:#fff}
+.valuecard .lbl{font-size:10.5px;letter-spacing:.06em;color:#9BADD1;text-transform:uppercase;font-weight:600}
+.valuecard .amt{font-family:'IBM Plex Mono',monospace;font-size:31px;font-weight:600;color:#F0D486;margin:5px 0 3px;letter-spacing:-1px}
+.valuecard .fine{font-size:10.8px;color:#A8B7D6;line-height:1.5}
+.ltvbar{height:7px;border-radius:4px;background:rgba(255,255,255,.16);margin-top:12px;overflow:hidden}
+.ltvbar b{display:block;height:100%;background:linear-gradient(90deg,#E8C46B,#C79A2B);border-radius:4px;transition:width .5s cubic-bezier(.4,0,.2,1)}
+
+/* timeline */
+.tl{display:flex;gap:11px;margin-bottom:15px}
+.tl .dot{width:11px;height:11px;border-radius:50%;background:var(--line);margin-top:4px;flex-shrink:0}
+.tl.done .dot{background:var(--green)}
+.tl.now .dot{background:var(--blue);box-shadow:0 0 0 4px var(--blue-50)}
+.tl .t{font-size:13px;font-weight:600;color:var(--ink)}
+.tl .d{font-size:11.5px;color:var(--muted);margin-top:2px;line-height:1.45}
+
+/* ============ WEB CONSOLE ============ */
+.crmnav{background:var(--navy);color:#fff;padding:0 18px;display:flex;align-items:center;gap:20px;height:46px}
+.crmnav .lg{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:600}
+.crmnav .lg .mk{width:16px;height:16px;background:#fff;border-radius:2px;position:relative}
+.crmnav .lg .mk:after{content:"";position:absolute;inset:3px 3px auto auto;width:0;height:0;border-left:10px solid var(--navy);border-bottom:10px solid transparent}
+.crmnav a{color:#B9C6E2;font-size:12.3px;text-decoration:none;padding:14px 2px;border-bottom:2px solid transparent}
+.crmnav a.on{color:#fff;font-weight:600;border-bottom-color:var(--blue)}
+.crmnav .rt{margin-left:auto;display:flex;align-items:center;gap:10px}
+.avatar{width:26px;height:26px;border-radius:50%;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-size:10.5px;font-weight:700}
+.subnav{background:#fff;border-bottom:1px solid var(--line);padding:0 18px;display:flex;align-items:center;gap:18px;height:42px}
+.subnav .crumb{font-size:12.3px;color:var(--muted)}
+.subnav .crumb b{color:var(--ink);font-weight:600}
+.smartviews{display:flex;gap:7px;margin-left:auto}
+.sv{border:1px solid var(--line);background:#fff;border-radius:6px;padding:5px 11px;font-size:11.8px;color:var(--ink-2);font-weight:500}
+.sv.on{background:var(--blue-50);border-color:var(--blue-100);color:var(--blue-700);font-weight:600}
+
+.wpad{padding:16px 18px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin-bottom:15px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:13px 14px}
+.kpi .k{font-size:10.5px;font-weight:600;letter-spacing:.04em;color:var(--muted);text-transform:uppercase}
+.kpi .v{font-family:'IBM Plex Mono',monospace;font-size:22px;font-weight:600;color:var(--ink);margin-top:5px}
+.kpi .m{font-size:11px;margin-top:3px}
+
+table.grid{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden}
+table.grid th{background:#F7F9FC;text-align:left;font-size:10.5px;font-weight:600;letter-spacing:.04em;color:var(--muted);text-transform:uppercase;padding:10px 13px;border-bottom:1px solid var(--line)}
+table.grid td{padding:11px 13px;font-size:12.6px;border-bottom:1px solid var(--line-2);color:var(--ink-2);vertical-align:middle}
+table.grid tr:last-child td{border-bottom:0}
+table.grid tr.clickable:hover{background:var(--blue-50);cursor:pointer}
+table.grid td b{color:var(--ink);font-weight:600}
+
+/* LOS stepper (mirrors the platform Opportunity view) */
+.stepper{display:flex;align-items:center;gap:0;background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:9px 12px;overflow-x:auto}
+.stepper button{display:flex;align-items:center;gap:7px;background:none;border:0;padding:6px 13px;border-radius:6px;font-size:12.2px;color:var(--muted);white-space:nowrap;font-weight:500}
+.stepper button .n{width:19px;height:19px;border-radius:50%;background:#E7ECF4;color:var(--muted);font-size:10.5px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.stepper button.on{background:var(--blue-50);color:var(--blue-700);font-weight:600}
+.stepper button.on .n{background:var(--blue);color:#fff}
+.stepper button.done .n{background:var(--green);color:#fff}
+.stepper .sep{color:#C7D0E0;font-size:11px;padding:0 1px}
+
+.split{display:grid;grid-template-columns:270px 1fr;gap:14px;margin-top:14px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden}
+.panel .ph{padding:11px 14px;border-bottom:1px solid var(--line);font-size:12.5px;font-weight:600;color:var(--ink);display:flex;align-items:center;gap:8px}
+.panel .pc{padding:13px 14px}
+.kv{display:flex;justify-content:space-between;gap:10px;font-size:12.2px;padding:7px 0;border-bottom:1px dashed var(--line-2)}
+.kv:last-child{border-bottom:0}
+.kv span{color:var(--muted)}.kv b{color:var(--ink);font-weight:600;text-align:right}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}
+.field label{display:block;font-size:10.5px;font-weight:600;letter-spacing:.03em;color:var(--muted);text-transform:uppercase;margin-bottom:5px}
+.field .inp{padding:9px 11px;font-size:13px}
+
+.calcbox{background:var(--navy);border-radius:var(--r-lg);padding:15px 17px;color:#fff}
+.calcrow{display:flex;justify-content:space-between;align-items:center;padding:7px 0;font-size:12.5px;color:#B7C4DF}
+.calcrow .mono{color:#fff}
+.calcrow.total{border-top:1px solid rgba(255,255,255,.18);margin-top:7px;padding-top:11px;font-weight:600;color:#fff}
+.calcrow.total .mono{color:#F0D486;font-size:20px}
+
+.schemes{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-top:12px}
+.scheme{background:#fff;border:1.5px solid var(--line);border-radius:var(--r-lg);padding:13px;cursor:pointer}
+.scheme.on{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-50)}
+.scheme .sn{font-size:12.5px;font-weight:700;color:var(--ink)}
+.scheme .sr{font-family:'IBM Plex Mono',monospace;font-size:19px;font-weight:600;color:var(--blue-700);margin:5px 0 2px}
+.scheme .sm{font-size:11px;color:var(--muted);line-height:1.45}
+
+/* mobile field UI */
+.fhead{background:var(--navy);color:#fff;padding:13px 16px}
+.fhead .t{font-size:15px;font-weight:600}
+.fhead .s{font-size:11.5px;color:#9BADD1;margin-top:2px}
+.segment{display:flex;background:rgba(255,255,255,.10);border-radius:8px;padding:3px;margin-top:11px}
+.segment button{flex:1;background:transparent;border:0;color:#B9C6E2;padding:7px;border-radius:6px;font-size:12px;font-weight:600}
+.segment button.on{background:#fff;color:var(--navy)}
+.visit{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:13px;margin-bottom:10px;box-shadow:var(--sh)}
+.visit .vt{display:flex;align-items:center;gap:8px}
+.visit .nm{font-size:14px;font-weight:700;color:var(--ink)}
+.visit .mt{font-size:11.6px;color:var(--muted);margin-top:4px;line-height:1.5}
+.sla{margin-left:auto;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;padding:3px 8px;border-radius:5px}
+.map{height:250px;background:
+   linear-gradient(135deg,#EAF0F8 25%,transparent 25%) -20px 0/40px 40px,
+   linear-gradient(225deg,#EAF0F8 25%,transparent 25%) -20px 0/40px 40px,
+   linear-gradient(315deg,#E4EBF6 25%,transparent 25%) 0 0/40px 40px,
+   linear-gradient(45deg,#E4EBF6 25%,transparent 25%) 0 0/40px 40px,#F2F5FA;
+   position:relative;border-radius:var(--r-lg);border:1px solid var(--line);overflow:hidden}
+.pin{position:absolute;width:26px;height:26px;border-radius:50% 50% 50% 2px;transform:rotate(-45deg);display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.22)}
+.pin span{transform:rotate(45deg);color:#fff;font-size:10px;font-weight:700}
+.radius{position:absolute;border-radius:50%;border:2px dashed var(--blue);background:rgba(44,92,230,.09)}
+
+.prep{background:var(--gold-50);border:1px solid #EBDCAF;border-radius:var(--r);padding:12px 13px;font-size:12.2px;color:#6E5514;line-height:1.55;margin:12px 0}
+.prep b{color:#5A4410}
+.dgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.dbtn{border:1.5px solid var(--line);background:#fff;border-radius:var(--r);padding:11px 8px;font-size:12.3px;font-weight:600;color:var(--ink-2)}
+.dbtn.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.tabs-lite{display:flex;gap:5px;margin-bottom:13px;border-bottom:1px solid var(--line)}
+.tabs-lite button{background:none;border:0;padding:9px 12px;font-size:12.5px;font-weight:600;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs-lite button.on{color:var(--blue);border-bottom-color:var(--blue)}
+.backb{background:none;border:0;color:var(--blue);font-weight:600;font-size:12.5px;padding:0;margin-bottom:10px}
+.hide{display:none!important}
+@media (max-width:1150px){.notes{width:100%;max-width:640px;order:3}}
+@media (max-width:1060px){.browser{width:100%}.bbody{height:600px}}
+@media (max-width:430px){.phone{width:100%;border-radius:0;border-width:0}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ---------- site footer (deployment build) ---------- */
+.site-foot{background:#0B1330;border-top:1px solid rgba(255,255,255,.10);padding:22px 24px 30px}
+.site-foot p{max-width:900px;margin:0 auto;color:#7E8DAD;font-size:11.5px;line-height:1.65;text-align:center}
+.site-foot b{color:#A9B7D4;font-weight:600}
+
+</style>
+</head>
+<body><div style="position:sticky;top:0;z-index:9999;background:#0b1f3a;color:#e8eef7;font:13px/1.4 'IBM Plex Sans',system-ui,sans-serif;padding:8px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between;border-bottom:1px solid #22406b"><span><b>Concept prototype</b> by Chandra Mohan Gaur. Illustrative data only; not affiliated with any company.</span><a href="/about#projects" style="color:#d4a72c;text-decoration:none;white-space:nowrap">← Talkbeats projects</a></div>
+<div class="appbar">
+  <div class="brand"><span class="mark"></span><b>Lending&nbsp;CRM</b><span>Gold loan origination · concept prototype</span></div>
+  <div class="jtabs" role="tablist">
+    <button class="jtab on" data-j="cust" role="tab">Customer journey</button>
+    <button class="jtab" data-j="branch" role="tab">Branch users journey</button>
+    <button class="jtab" data-j="field" role="tab">Field team journey</button>
+  </div>
+</div>
+
+<div class="stage">
+  <!-- ================= CUSTOMER ================= -->
+  <section id="j-cust">
+    <div class="stage-head">
+      <div>
+        <h1>Customer journey</h1>
+        <p>Self-serve origination from lead capture to disbursal, then Manage Loan for top-up, renewal and interest payment. Indicative value is deliberately conservative and always labelled "final value on appraisal".</p>
+      </div>
+      <div class="viewtog">
+        <button id="cv-m" class="on">Mobile</button>
+        <button id="cv-w">Web</button>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="notes">
+        <h4>What to notice</h4>
+        <ul>
+          <li>Probing questionnaire captures <b>Loan · PII · Jewellery</b> — it becomes the branch prep sheet.</li>
+          <li>Purpose selection forks the journey: income-generating adds credit assessment.</li>
+          <li>Change karat or weight on the jewellery step — the indicative value recalculates live.</li>
+          <li>Fulfilment choice drives routing: branch appointment or doorstep visit.</li>
+        </ul>
+        <span class="tag">BR-1</span><span class="tag">BR-2</span><span class="tag">BR-5</span><span class="tag">BR-7</span>
+      </div>
+      <div id="cust-mobile" class="phone">
+        <div class="statusbar"><span>9:41</span><span>the lender</span><span>􀛨 􀙇 100%</span></div>
+        <div class="prog" id="c-prog"></div>
+        <div class="pbody" id="c-body"></div>
+      </div>
+      <div id="cust-web" class="browser hide">
+        <div class="chrome"><div class="dots"><i></i><i></i><i></i></div><div class="urlbar">https://goldloan.lender-portal.example/apply</div></div>
+        <div class="bbody" id="cw-body"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= BRANCH ================= -->
+  <section id="j-branch" class="hide">
+    <div class="stage-head">
+      <div>
+        <h1>Branch users journey</h1>
+        <p>Branch Officer and Branch Manager working inside the platform: Leads Hub, the CAF 360 view with the LOS stepper, Credit &amp; KYC Ops desk, collateral assessment with live LTV, offer and KFS, then disbursal.</p>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="notes">
+        <h4>What to notice</h4>
+        <ul>
+          <li>Leads Hub carries live <b>SLA timers</b> — high-value leads have a 15-minute contact target.</li>
+          <li>Collateral tab computes <b>net weight → eligible value</b> live. Push deductions above 15% of gross and the offer locks for maker-checker.</li>
+          <li>Every core-owned value is badged <b>Lender core</b> — the platform displays, it does not decide.</li>
+          <li>Locker mapping is mandatory before the file can progress to offer.</li>
+        </ul>
+        <span class="tag">BR-3</span><span class="tag">BR-4</span><span class="tag">BR-5</span>
+      </div>
+      <div class="browser">
+        <div class="chrome"><div class="dots"><i></i><i></i><i></i></div><div class="urlbar">https://app.lending-crm.example/opportunities</div></div>
+        <div class="bbody">
+          <div class="crmnav">
+            <div class="lg"><span class="mk"></span>lending crm</div>
+            <a href="#" onclick="return false">Home</a>
+            <a href="#" class="on" onclick="return false">Leads Hub</a>
+            <a href="#" onclick="return false">Smart Views</a>
+            <a href="#" onclick="return false">Opportunities</a>
+            <a href="#" onclick="return false">Tasks</a>
+            <a href="#" onclick="return false">Reports</a>
+            <div class="rt"><span class="badge b-blue">Indiranagar branch</span><span class="avatar">RS</span></div>
+          </div>
+          <div id="b-body"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FIELD ================= -->
+  <section id="j-field" class="hide">
+    <div class="stage-head">
+      <div>
+        <h1>Field team journey</h1>
+        <p>Field Executive mobile app: day plan, route, customer prep sheet, geo-fenced check-in, document verification, jewellery appraisal capture and disposition — with offline capture for low-network areas.</p>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="notes">
+        <h4>What to notice</h4>
+        <ul>
+          <li>The appraisal form stays <b>locked until check-in succeeds</b> within 100 m — tap "Simulate arriving" to see it release.</li>
+          <li>Prep sheet from the probing questionnaire is on screen before the executive knocks.</li>
+          <li>Gross weight minus deductions gives net weight; eligible value comes back from core.</li>
+          <li>Dispositions are closed-ended and take one tap.</li>
+        </ul>
+        <span class="tag">BR-2</span><span class="tag">BR-3.5</span><span class="tag">BR-4</span>
+      </div>
+      <div class="phone">
+        <div class="statusbar"><span>9:41</span><span>Field App</span><span>􀛨 􀙇 84%</span></div>
+        <div class="pbody" id="f-body"></div>
+      </div>
+    </div>
+  </section>
+</div>
+<footer class="site-foot">
+  <p><b>Concept prototype.</b> Screens, data and figures are illustrative and generated for discussion. Product names, organisations and systems shown are generic placeholders and do not represent any specific company. Any resemblance to a real product or lender is unintended.</p>
+</footer>
+
+<script>
+(function(){
+"use strict";
+const $=(s,r)=>(r||document).querySelector(s);
+const fmt=n=>"₹"+Math.round(n).toLocaleString("en-IN");
+const RATE_PURE=7904;           // ₹/g of fine gold (22K 916 ≈ ₹7,240)
+const FINE={"18K":0.750,"20K":0.833,"22K":0.916,"24K":0.995};
+const LTV=0.75;
+
+/* ---------- journey switch ---------- */
+document.querySelectorAll(".jtab").forEach(t=>t.addEventListener("click",()=>{
+  document.querySelectorAll(".jtab").forEach(x=>x.classList.remove("on"));
+  t.classList.add("on");
+  ["cust","branch","field"].forEach(j=>$("#j-"+j).classList.toggle("hide",t.dataset.j!==j));
+}));
+
+/* ================= CUSTOMER ================= */
+const C={step:0,mobile:"98450 21735",purpose:null,urgency:"Today",existing:"No",
+         karat:"22K",grams:42,type:"Jewellery",pin:"560038",emp:"Salaried",
+         mode:null,slot:null,scheme:1,view:"m"};
+const C_TOTAL=10;
+function cValue(){
+  const net=C.grams*0.94;                       // indicative deduction assumption
+  const val=net*(FINE[C.karat]||0.916)*RATE_PURE;
+  return {net,val,elig:Math.round(val*LTV/500)*500};
+}
+const cScreens=[
+ // 0 — capture
+ ()=>`<div class="pad">
+   <span class="badge b-gold" style="background:var(--gold-50);color:#7A5E12">GOLD LOAN</span>
+   <h2 class="scr" style="margin-top:10px">Money against your gold, same day</h2>
+   <p class="sub">Loans from ₹10,000 to ₹25 lakh against household jewellery. Branch visit or doorstep — you choose.</p>
+   <label class="f">Mobile number</label>
+   <input class="inp mono" value="${C.mobile}" readonly>
+   <label class="f">PIN code</label>
+   <input class="inp mono" id="c-pin" value="${C.pin}">
+   <div class="note">We will share your details with the lending partner to process this gold loan and contact you about it. Consent recorded with time stamp — v2.3.</div>
+   <button class="btn" data-next>Send OTP</button>
+ </div>`,
+ // 1 — otp
+ ()=>`<div class="pad">
+   <h2 class="scr">Enter the 6-digit code</h2>
+   <p class="sub">Sent to ${C.mobile}. It expires in 10 minutes.</p>
+   <div style="display:flex;gap:8px">${[4,8,2,9,1,7].map(d=>`<input class="inp mono" style="text-align:center;padding:13px 0" value="${d}" readonly>`).join("")}</div>
+   <div class="ok" style="margin-top:14px">Number verified. Lead created — <b class="mono">GL-2481</b></div>
+   <button class="btn" data-next>Continue</button>
+ </div>`,
+ // 2 — loan block
+ ()=>`<div class="pad">
+   <h2 class="scr">What is the loan for?</h2>
+   <p class="sub">This decides your path. Business-use loans include a short credit check, as required by RBI.</p>
+   <label class="f">Purpose</label>
+   <div class="chips" id="c-purp">
+     ${[["c","Household / personal"],["i","Business / income-generating"]].map(([k,l])=>
+       `<button class="chip ${C.purpose===k?"on":""}" data-p="${k}">${l}</button>`).join("")}
+   </div>
+   ${C.purpose==="i"?`<div class="warn">A short credit assessment will run before your offer — required for business-use gold loans.</div>`:""}
+   <label class="f">Amount you need</label>
+   <input class="inp mono" value="₹ 2,50,000" readonly>
+   <label class="f">How soon</label>
+   <div class="chips" id="c-urg">${["Today","This week","Just exploring"].map(u=>
+      `<button class="chip ${C.urgency===u?"on":""}" data-u="${u}">${u}</button>`).join("")}</div>
+   <label class="f">Do you already have a gold loan?</label>
+   <div class="chips" id="c-ex">${["No","Yes, with the lender","Yes, elsewhere"].map(u=>
+      `<button class="chip ${C.existing===u?"on":""}" data-e="${u}">${u}</button>`).join("")}</div>
+   <button class="btn" data-next ${C.purpose?"":"disabled"}>Continue</button>
+ </div>`,
+ // 3 — jewellery block
+ ()=>`<div class="pad">
+   <h2 class="scr">Tell us about your jewellery</h2>
+   <p class="sub">An estimate is fine. This prepares the appraiser before you arrive.</p>
+   <label class="f">Type</label>
+   <div class="chips" id="c-type">${["Jewellery","Coins","Both"].map(t=>
+      `<button class="chip ${C.type===t?"on":""}" data-t="${t}">${t}</button>`).join("")}</div>
+   <label class="f">Purity</label>
+   <div class="chips" id="c-kar">${Object.keys(FINE).map(k=>
+      `<button class="chip ${C.karat===k?"on":""}" data-k="${k}">${k}</button>`).join("")}</div>
+   <label class="f">Approximate weight — grams</label>
+   <input class="inp mono" id="c-gr" type="number" min="5" max="600" value="${C.grams}">
+   <label class="f">Employment</label>
+   <select class="inp" id="c-emp">${["Salaried","Self-employed","Business owner","Homemaker"].map(e=>
+      `<option ${C.emp===e?"selected":""}>${e}</option>`).join("")}</select>
+   <button class="btn" data-next>See indicative value</button>
+ </div>`,
+ // 4 — value
+ ()=>{const v=cValue();return `<div class="pad">
+   <h2 class="scr">Your indicative value</h2>
+   <p class="sub">Based on what you told us. The appraiser confirms the final figure at the counter.</p>
+   <div class="valuecard">
+     <div class="lbl">You could get up to</div>
+     <div class="amt">${fmt(v.elig)}</div>
+     <div class="fine">Final value on appraisal. We keep this estimate conservative so there are no surprises.</div>
+     <div class="ltvbar"><b style="width:75%"></b></div>
+     <div class="fine" style="margin-top:7px">Loan-to-value capped at 75% · today's rate ₹7,240/g for 22K (916)</div>
+   </div>
+   <div class="card" style="margin-top:13px">
+     <div class="rowline"><span>${C.grams} g declared · ${C.karat} ${C.type.toLowerCase()}</span><b class="mono">${v.net.toFixed(1)} g net (est.)</b></div>
+     <div class="rowline"><span>Estimated gold value</span><b class="mono">${fmt(v.val)}</b></div>
+     <div class="rowline"><span>Schemes available</span><b>3 · 6 to 12 months</b></div>
+   </div>
+   <button class="btn" data-next>Choose how to proceed</button>
+ </div>`},
+ // 5 — fulfilment
+ ()=>`<div class="pad">
+   <h2 class="scr">Branch visit or doorstep?</h2>
+   <p class="sub">Your gold is appraised in front of you either way.</p>
+   ${[["branch","Visit a branch","Indiranagar 100 Ft Rd · 1.2 km · open till 6 pm","Fastest — walk out with the money"],
+      ["door","Doorstep appraisal","Our field executive comes to you","Available in your PIN code today"]].map(([k,t,s,f])=>
+    `<div class="card" style="margin-bottom:10px;cursor:pointer;${C.mode===k?"border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-50)":""}" data-mode="${k}">
+      <div style="display:flex;align-items:center;gap:9px"><b style="font-size:14px">${t}</b>${C.mode===k?'<span class="badge b-blue">Selected</span>':""}</div>
+      <div style="font-size:12px;color:var(--muted);margin-top:5px;line-height:1.5">${s}</div>
+      <div style="font-size:11.5px;color:var(--green-700);margin-top:6px;font-weight:600">${f}</div>
+    </div>`).join("")}
+   <button class="btn" data-next ${C.mode?"":"disabled"}>Continue</button>
+ </div>`,
+ // 6 — slot
+ ()=>`<div class="pad">
+   <h2 class="scr">${C.mode==="branch"?"Pick your branch slot":"Pick a visit time"}</h2>
+   <p class="sub">${C.mode==="branch"?"Partner branch — Indiranagar 100 Ft Rd":"Field executive will confirm 30 minutes before arriving."}</p>
+   <label class="f">Tomorrow</label>
+   <div class="chips" id="c-slot">${["10:30 AM","12:00 PM","4:30 PM"].map(s=>
+      `<button class="chip ${C.slot===s?"on":""}" data-s="${s}">${s}</button>`).join("")}</div>
+   <div class="card" style="margin-top:15px">
+     <div style="font-size:12px;font-weight:600;color:var(--ink);margin-bottom:8px">Please keep ready</div>
+     ${["Your gold jewellery","PAN card or Form 60","Aadhaar","Bank passbook or cancelled cheque"].map(d=>
+       `<div class="rowline"><span>${d}</span><span class="badge b-grey">Required</span></div>`).join("")}
+   </div>
+   <button class="btn" data-next ${C.slot?"":"disabled"}>Confirm ${C.mode==="branch"?"appointment":"visit"}</button>
+ </div>`,
+ // 7 — kyc
+ ()=>`<div class="pad">
+   <h2 class="scr">Complete your KYC</h2>
+   <p class="sub">Takes about a minute. Verified directly with the issuing source.</p>
+   <div class="card" style="margin-bottom:10px">
+     <div style="display:flex;align-items:center;gap:9px"><b style="font-size:13.5px">Aadhaar</b><span class="badge b-green">Digitally verified</span></div>
+     <div style="font-size:11.8px;color:var(--muted);margin-top:5px">OTP confirmed · XXXX XXXX 4417</div>
+   </div>
+   <div class="card" style="margin-bottom:10px">
+     <div style="display:flex;align-items:center;gap:9px"><b style="font-size:13.5px">PAN</b><span class="badge b-green">Digitally verified</span></div>
+     <div style="font-size:11.8px;color:var(--muted);margin-top:5px">Name match confirmed with Aadhaar record</div>
+   </div>
+   <div class="card">
+     <div style="display:flex;align-items:center;gap:9px"><b style="font-size:13.5px">Bank account</b><span class="badge b-amber">Penny-drop pending</span></div>
+     <div style="font-size:11.8px;color:var(--muted);margin-top:5px">Runs automatically before disbursal</div>
+   </div>
+   ${C.purpose==="i"?`<div class="note">Credit assessment in progress for your business-use loan — no action needed from you.</div>`:""}
+   <button class="btn" data-next>Continue to offer</button>
+ </div>`,
+ // 8 — offer
+ ()=>{const v=cValue();const S=[["6-month bullet","1.49%","Pay interest and principal at closure"],
+                                ["12-month monthly","1.29%","Pay interest monthly · lowest rate"],
+                                ["9-month flexi","1.39%","Part-pay any time, no charge"]];
+   return `<div class="pad">
+   <h2 class="scr">Your offer</h2>
+   <p class="sub">Appraised at the counter. Choose the scheme that suits you.</p>
+   <div class="valuecard"><div class="lbl">Sanctioned amount</div><div class="amt">${fmt(v.elig)}</div>
+     <div class="fine">Appraised ${(C.grams*0.94).toFixed(1)} g net at ${C.karat} · within the 75% LTV cap</div></div>
+   ${S.map((s,i)=>`<div class="card" style="margin-top:10px;cursor:pointer;${C.scheme===i?"border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-50)":""}" data-sch="${i}">
+      <div style="display:flex;align-items:center;justify-content:space-between">
+        <b style="font-size:13.5px">${s[0]}</b><span class="mono" style="font-weight:600;color:var(--blue-700)">${s[1]}/mo</span></div>
+      <div style="font-size:11.8px;color:var(--muted);margin-top:4px">${s[2]}</div></div>`).join("")}
+   <div class="note">Key Fact Statement will be shown for your acknowledgement before signing.</div>
+   <button class="btn green" data-next>Accept and continue</button>
+ </div>`},
+ // 9 — disbursed
+ ()=>{const v=cValue();return `<div class="pad" style="text-align:center">
+   <div style="width:62px;height:62px;border-radius:50%;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;font-size:30px;margin:22px auto 12px">✓</div>
+   <h2 class="scr">${fmt(v.elig)} on its way</h2>
+   <p class="sub">Credited to your account ending 4417 — usually within 15 minutes.</p>
+   <div class="card" style="text-align:left">
+     <div class="rowline"><span>Loan account number</span><b class="mono">GL2681004417</b></div>
+     <div class="rowline"><span>Scheme</span><b>${["6-month bullet","12-month monthly","9-month flexi"][C.scheme]}</b></div>
+     <div class="rowline"><span>Repayment mandate</span><span class="badge b-green">Registered</span></div>
+     <div class="rowline"><span>Your gold</span><b>Sealed and vaulted · receipt in app</b></div>
+   </div>
+   <button class="btn ghost" data-next>Go to Manage loan</button>
+ </div>`},
+ // 10 — manage loan
+ ()=>`<div class="pad">
+   <h2 class="scr">Manage loan</h2>
+   <p class="sub">Loan GL2681004417 · active</p>
+   <div class="card">
+     <div class="rowline"><span>Outstanding</span><b class="mono">₹2,45,000</b></div>
+     <div class="rowline"><span>Interest due on</span><b>12 Aug 2026</b></div>
+     <div class="rowline"><span>Payments made</span><b style="color:var(--green-700)">2 of 2 on time ✓</b></div>
+   </div>
+   <div class="card" style="margin-top:11px;border-color:var(--gold);background:var(--gold-50)">
+     <div style="display:flex;align-items:center;gap:8px"><b style="font-size:13.5px">Top-up available</b><span class="badge b-green">No visit needed</span></div>
+     <div style="font-family:'IBM Plex Mono',monospace;font-size:24px;font-weight:600;color:#7A5E12;margin:7px 0 3px">₹24,500</div>
+     <div style="font-size:11.5px;color:#6E5514;line-height:1.5">Gold prices moved up since you pledged. Your existing jewellery now supports a higher loan.</div>
+     <button class="btn sm green" style="margin-top:11px">Get top-up</button>
+   </div>
+   <div class="grid2" style="margin-top:11px">
+     <button class="btn ghost" style="margin:0">Pay interest</button>
+     <button class="btn ghost" style="margin:0">Renew loan</button>
+   </div>
+   <div class="note">Renewal closes this loan and books a fresh one — KYC and bureau checks run again. We will pre-fill everything we already hold.</div>
+   <button class="btn ghost" data-reset>Restart the journey</button>
+ </div>`
+];
+function cRender(){
+  $("#c-prog").innerHTML=cScreens.map((_,i)=>`<i class="${i<=C.step?"on":""}"></i>`).join("");
+  const host=C.view==="m"?$("#c-body"):$("#cw-body");
+  if(C.view==="m"){ $("#c-body").innerHTML=cScreens[C.step](); }
+  else{
+    $("#cw-body").innerHTML=`
+      <div style="background:#fff;border-bottom:1px solid var(--line);padding:13px 26px;display:flex;align-items:center;gap:11px">
+        <b style="font-size:15px;color:var(--ink)">the lender Gold Loan</b>
+        <span class="badge b-blue">Secure application</span>
+        <span style="margin-left:auto;font-size:12px;color:var(--muted)">Step ${C.step+1} of ${C_TOTAL+1}</span>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 330px;gap:24px;padding:24px 26px;align-items:start">
+        <div style="background:#fff;border:1px solid var(--line);border-radius:12px" id="cw-form"></div>
+        <div style="position:sticky;top:0">
+          <div class="valuecard"><div class="lbl">Indicative eligibility</div>
+            <div class="amt">${fmt(cValue().elig)}</div>
+            <div class="fine">Final value on appraisal · LTV capped at 75%</div>
+            <div class="ltvbar"><b style="width:75%"></b></div></div>
+          <div class="card" style="margin-top:12px">
+            <div style="font-size:11px;font-weight:600;letter-spacing:.04em;color:var(--muted);text-transform:uppercase;margin-bottom:9px">Your details so far</div>
+            <div class="kv"><span>Mobile</span><b class="mono">${C.mobile}</b></div>
+            <div class="kv"><span>PIN code</span><b class="mono">${C.pin}</b></div>
+            <div class="kv"><span>Purpose</span><b>${C.purpose==="i"?"Business":C.purpose==="c"?"Personal":"—"}</b></div>
+            <div class="kv"><span>Jewellery</span><b>${C.grams} g · ${C.karat}</b></div>
+            <div class="kv"><span>Fulfilment</span><b>${C.mode==="branch"?"Branch visit":C.mode==="door"?"Doorstep":"—"}</b></div>
+          </div>
+        </div>
+      </div>`;
+    $("#cw-form").innerHTML=cScreens[C.step]();
+  }
+  const root=C.view==="m"?$("#c-body"):$("#cw-form");
+  root.querySelector("[data-next]")?.addEventListener("click",()=>{C.step=Math.min(C.step+1,C_TOTAL);cRender();});
+  root.querySelector("[data-reset]")?.addEventListener("click",()=>{Object.assign(C,{step:0,purpose:null,mode:null,slot:null});cRender();});
+  root.querySelectorAll("#c-purp .chip").forEach(b=>b.onclick=()=>{C.purpose=b.dataset.p;cRender();});
+  root.querySelectorAll("#c-urg .chip").forEach(b=>b.onclick=()=>{C.urgency=b.dataset.u;cRender();});
+  root.querySelectorAll("#c-ex .chip").forEach(b=>b.onclick=()=>{C.existing=b.dataset.e;cRender();});
+  root.querySelectorAll("#c-type .chip").forEach(b=>b.onclick=()=>{C.type=b.dataset.t;cRender();});
+  root.querySelectorAll("#c-kar .chip").forEach(b=>b.onclick=()=>{C.karat=b.dataset.k;cRender();});
+  root.querySelectorAll("#c-slot .chip").forEach(b=>b.onclick=()=>{C.slot=b.dataset.s;cRender();});
+  root.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>{C.mode=b.dataset.mode;cRender();});
+  root.querySelectorAll("[data-sch]").forEach(b=>b.onclick=()=>{C.scheme=+b.dataset.sch;cRender();});
+  const gr=root.querySelector("#c-gr"); if(gr) gr.onchange=e=>{C.grams=Math.max(5,Math.min(600,+e.target.value||42));cRender();};
+  const pin=root.querySelector("#c-pin"); if(pin) pin.onchange=e=>{C.pin=e.target.value;};
+  const emp=root.querySelector("#c-emp"); if(emp) emp.onchange=e=>{C.emp=e.target.value;};
+}
+$("#cv-m").onclick=()=>{C.view="m";$("#cv-m").classList.add("on");$("#cv-w").classList.remove("on");
+  $("#cust-mobile").classList.remove("hide");$("#cust-web").classList.add("hide");cRender();};
+$("#cv-w").onclick=()=>{C.view="w";$("#cv-w").classList.add("on");$("#cv-m").classList.remove("on");
+  $("#cust-web").classList.remove("hide");$("#cust-mobile").classList.add("hide");cRender();};
+cRender();
+
+/* ================= BRANCH ================= */
+const LEADS=[
+ {id:"GL-2481",n:"Lakshmi Venkatesh",seg:"BT · HIGH VALUE",pp:"Declared 62 g · 22K bangles and chain · paying 21% elsewhere · Kannada",amt:"₹4,80,000",sla:"00:11",hot:false,stage:"Appraisal"},
+ {id:"GL-2492",n:"Imran Sheikh",seg:"FRESH · INCOME-GEN",pp:"~30 g · 22K · working capital for shop · credit assessment applies",amt:"₹2,10,000",sla:"00:26",hot:true,stage:"Verification"},
+ {id:"GL-2496",n:"Radha Murthy",seg:"REPEAT",pp:"Active loan GL268…9921 · new bangles ~25 g · shortened journey",amt:"₹1,60,000",sla:"01:40",hot:true,stage:"Appointment"},
+ {id:"GL-2501",n:"Suresh Babu",seg:"FRESH",pp:"Walk-in · 18 g · coins and jewellery mixed lot",amt:"₹95,000",sla:"02:12",hot:false,stage:"New"}
+];
+const B={view:"hub",lead:0,tab:2,gross:58.4,stone:4.2,karat:"22K",locker:"",scheme:null,checked:false};
+function bCalc(){
+  const net=Math.max(0,B.gross-B.stone);
+  const val=net*(FINE[B.karat]||0.916)*RATE_PURE;
+  const elig=Math.round(val*LTV/500)*500;
+  const devPct=B.gross>0?(B.stone/B.gross*100):0;
+  return {net,val,elig,devPct,deviation:devPct>15};
+}
+function bRender(){
+  const host=$("#b-body");
+  if(B.view==="hub"){
+    host.innerHTML=`
+    <div class="subnav"><span class="crumb">Leads Hub / <b>Gold Loan — Indiranagar</b></span>
+      <div class="smartviews">
+        <button class="sv on">My open leads</button><button class="sv">SLA at risk</button>
+        <button class="sv">Doorstep today</button><button class="sv">Awaiting KYC</button></div></div>
+    <div class="wpad">
+      <div class="kpis">
+        <div class="kpi"><div class="k">Open leads</div><div class="v">34</div><div class="m" style="color:var(--muted)">8 unattended</div></div>
+        <div class="kpi"><div class="k">SLA at risk</div><div class="v" style="color:var(--red)">3</div><div class="m" style="color:var(--red)">High-value · 15 min target</div></div>
+        <div class="kpi"><div class="k">Visits today</div><div class="v">12</div><div class="m" style="color:var(--muted)">7 branch · 5 doorstep</div></div>
+        <div class="kpi"><div class="k">Disbursed today</div><div class="v">₹18.4L</div><div class="m" style="color:var(--green-700)">9 loans</div></div>
+      </div>
+      <table class="grid">
+        <thead><tr><th>Lead</th><th>Prep sheet</th><th>Stage</th><th>Requested</th><th>Contact SLA</th><th></th></tr></thead>
+        <tbody>${LEADS.map((l,i)=>`<tr class="clickable" data-lead="${i}">
+          <td><b>${l.n}</b><div style="font-size:10.5px;color:var(--muted);margin-top:3px" class="mono">${l.id}</div>
+              <span class="badge b-grey" style="margin-top:5px">${l.seg}</span></td>
+          <td style="max-width:300px;font-size:11.8px;line-height:1.5">${l.pp}</td>
+          <td><span class="badge ${l.stage==="Appraisal"?"b-blue":l.stage==="Verification"?"b-amber":"b-grey"}">${l.stage}</span></td>
+          <td class="mono"><b>${l.amt}</b></td>
+          <td><span class="badge ${l.hot?"b-red":"b-green"} mono">${l.sla}</span></td>
+          <td><button class="btn sm">Open</button></td></tr>`).join("")}</tbody>
+      </table>
+      <div style="font-size:11.5px;color:var(--muted);margin-top:11px">Tap any row to open the CAF 360 view. Timers count against the escalation matrix in Section 5 of the BRD.</div>
+    </div>`;
+    host.querySelectorAll("[data-lead]").forEach(r=>r.onclick=()=>{B.lead=+r.dataset.lead;B.view="caf";bRender();});
+    return;
+  }
+  // CAF 360
+  const L=LEADS[B.lead], c=bCalc();
+  const steps=["Applicant","KYC &amp; Credit","Collateral","Offer &amp; KFS","Disbursal"];
+  host.innerHTML=`
+  <div class="subnav"><span class="crumb">Leads Hub / Opportunities / <b>${L.n} — Gold Loan</b></span>
+    <div class="smartviews"><button class="sv" id="b-back">← Back to Leads Hub</button></div></div>
+  <div class="wpad">
+    <div class="stepper">${steps.map((s,i)=>
+      `<button class="${B.tab===i?"on":""} ${i<B.tab?"done":""}" data-tab="${i}">
+        <span class="n">${i<B.tab?"✓":i+1}</span>${s}</button>${i<steps.length-1?'<span class="sep">›</span>':""}`).join("")}</div>
+    <div class="split">
+      <div>
+        <div class="panel">
+          <div class="ph">${L.n}<span class="badge b-blue" style="margin-left:auto">${L.seg}</span></div>
+          <div class="pc">
+            <div class="kv"><span>Lead ID</span><b class="mono">${L.id}</b></div>
+            <div class="kv"><span>Requested</span><b class="mono">${L.amt}</b></div>
+            <div class="kv"><span>Channel</span><b>WhatsApp</b></div>
+            <div class="kv"><span>Purpose</span><b>${B.lead===1?"Income-generating":"Personal"}</b></div>
+            <div class="kv"><span>Branch</span><b>Indiranagar</b></div>
+            <div class="kv"><span>Owner</span><b>R. Suresh (BSE)</b></div>
+          </div>
+        </div>
+        <div class="panel" style="margin-top:12px">
+          <div class="ph">Prep sheet</div>
+          <div class="pc" style="font-size:12px;line-height:1.6;color:var(--ink-2)">${L.pp}</div>
+        </div>
+      </div>
+      <div id="b-tab"></div>
+    </div>
+  </div>`;
+  $("#b-back").onclick=()=>{B.view="hub";bRender();};
+  host.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{B.tab=+b.dataset.tab;bRender();});
+
+  const T=$("#b-tab");
+  if(B.tab===0){
+    T.innerHTML=`<div class="panel"><div class="ph">Applicant details</div><div class="pc">
+      <div class="grid2">
+        <div class="field"><label>Name</label><input class="inp" value="${L.n}" readonly></div>
+        <div class="field"><label>Mobile</label><input class="inp mono" value="98450 21735" readonly></div>
+        <div class="field"><label>PAN</label><input class="inp mono" value="ABKPV****K" readonly></div>
+        <div class="field"><label>PIN code</label><input class="inp mono" value="560038" readonly></div>
+      </div>
+      <div class="note">PII is masked by default. Full values are visible only to Credit &amp; KYC Ops with an audit entry.</div>
+    </div></div>`;
+  }
+  if(B.tab===1){
+    T.innerHTML=`<div class="panel"><div class="ph">Credit &amp; KYC Operations desk</div><div class="pc">
+      <table class="grid" style="border:0">
+        <thead><tr><th>Check</th><th>Source</th><th>Status</th><th>Owner</th></tr></thead><tbody>
+        <tr><td><b>Aadhaar</b></td><td>CKYC + DigiLocker, OTP</td><td><span class="badge b-green">Verified</span></td><td>Lender core</td></tr>
+        <tr><td><b>PAN</b></td><td>NSDL name match</td><td><span class="badge b-green">Verified</span></td><td>Lender core</td></tr>
+        <tr><td><b>CKYC record</b></td><td>CKYCR download</td><td><span class="badge b-green">Found</span></td><td>Lender core</td></tr>
+        <tr><td><b>Credit bureau</b></td><td>${B.lead===1?"Pulled — income-generating loan":"Not required — collateral-led"}</td>
+            <td><span class="badge ${B.lead===1?"b-green":"b-grey"}">${B.lead===1?"Score 742":"Not applicable"}</span></td><td>Lender core</td></tr>
+        <tr><td><b>Bank statement</b></td><td>Account Aggregator consent</td>
+            <td><span class="badge ${B.lead===1?"b-green":"b-grey"}">${B.lead===1?"Fetched":"Not applicable"}</span></td><td>Lender core</td></tr>
+        <tr><td><b>Fraud / negative list</b></td><td>Core screening</td><td><span class="badge b-green">Clear</span></td><td>Lender core</td></tr>
+        </tbody></table>
+      <div class="ok">Verification passed. Consent artefacts and results seeded to LMS with call-back reference <b class="mono">CB-88213</b>.</div>
+      <button class="btn sm" style="margin-top:13px" onclick="void 0">Move to collateral</button>
+    </div></div>`;
+    T.querySelector(".btn").onclick=()=>{B.tab=2;bRender();};
+  }
+  if(B.tab===2){
+    T.innerHTML=`<div class="panel"><div class="ph">Collateral assessment &amp; LTV
+      <span class="badge b-grey" style="margin-left:auto">Appraiser: M. Ravi</span></div><div class="pc">
+      <div class="grid3">
+        <div class="field"><label>Purity (touchstone / XRF)</label>
+          <select class="inp" id="b-kar">${Object.keys(FINE).map(k=>`<option ${B.karat===k?"selected":""}>${k}</option>`).join("")}</select></div>
+        <div class="field"><label>Gross weight (g)</label><input class="inp mono" id="b-gross" type="number" step="0.1" value="${B.gross}"></div>
+        <div class="field"><label>Stone / wax deduction (g)</label><input class="inp mono" id="b-stone" type="number" step="0.1" value="${B.stone}"></div>
+      </div>
+      <div class="grid2" style="margin-top:11px">
+        <div class="field"><label>Locker mapping <span style="color:var(--red)">*</span></label>
+          <input class="inp mono" id="b-locker" placeholder="e.g. IND-A-14" value="${B.locker}"></div>
+        <div class="field"><label>Photo evidence</label><input class="inp" value="4 images captured" readonly></div>
+      </div>
+      <div class="calcbox" style="margin-top:13px">
+        <div class="calcrow"><span>Net gold weight</span><span class="mono">${c.net.toFixed(1)} g</span></div>
+        <div class="calcrow"><span>Purity factor · ${B.karat}</span><span class="mono">${(FINE[B.karat]||0.916).toFixed(3)}</span></div>
+        <div class="calcrow"><span>Live gold price (IBJA, 22K 916)</span><span class="mono">₹7,240 / g</span></div>
+        <div class="calcrow"><span>Appraised gold value</span><span class="mono">${fmt(c.val)}</span></div>
+        <div class="calcrow total"><span>Eligible at 75% LTV</span><span class="mono">${fmt(c.elig)}</span></div>
+      </div>
+      <div style="font-size:11px;color:var(--muted);margin-top:8px">Computed by Lender core using purity × net weight × LTV × live gold price. the platform displays the returned value.</div>
+      ${c.deviation?`<div class="err"><b>Maker-checker required.</b> Stone deduction is ${c.devPct.toFixed(1)}% of gross, above the 15% band. A senior appraiser must sign off before the offer can be generated.</div>`:
+        `<div class="ok">Deduction ${c.devPct.toFixed(1)}% of gross — within the approved band.</div>`}
+      ${!B.locker?`<div class="warn">Locker mapping is required before this file can progress to offer.</div>`:""}
+      <button class="btn sm" id="b-toffer" style="margin-top:13px" ${(c.deviation||!B.locker)?"disabled":""}>Generate offer</button>
+    </div></div>`;
+    $("#b-kar").onchange=e=>{B.karat=e.target.value;bRender();};
+    $("#b-gross").onchange=e=>{B.gross=Math.max(1,+e.target.value||B.gross);bRender();};
+    $("#b-stone").onchange=e=>{B.stone=Math.max(0,+e.target.value||0);bRender();};
+    $("#b-locker").onchange=e=>{B.locker=e.target.value;bRender();};
+    $("#b-toffer").onclick=()=>{B.tab=3;bRender();};
+  }
+  if(B.tab===3){
+    const S=[["6-month bullet","1.49%/mo","Interest and principal at closure"],
+             ["12-month monthly","1.29%/mo","Monthly interest · lowest effective rate"],
+             ["9-month flexi","1.39%/mo","Part-payment allowed any time"]];
+    T.innerHTML=`<div class="panel"><div class="ph">Offer &amp; Key Fact Statement</div><div class="pc">
+      <div class="kv"><span>Eligible amount from core</span><b class="mono" style="font-size:15px">${fmt(c.elig)}</b></div>
+      <div class="schemes">${S.map((s,i)=>`<div class="scheme ${B.scheme===i?"on":""}" data-s="${i}">
+        <div class="sn">${s[0]}</div><div class="sr">${s[1]}</div><div class="sm">${s[2]}</div></div>`).join("")}</div>
+      ${B.scheme!=null?`<div class="ok" style="margin-top:13px">Scheme selected. KFS generated with masked customer PII and shared for acknowledgement.</div>
+        <button class="btn sm" id="b-tdisb" style="margin-top:12px">Record acceptance and proceed</button>`:
+        `<div class="note">Select a scheme to generate the Key Fact Statement.</div>`}
+    </div></div>`;
+    T.querySelectorAll("[data-s]").forEach(x=>x.onclick=()=>{B.scheme=+x.dataset.s;bRender();});
+    const nx=$("#b-tdisb"); if(nx) nx.onclick=()=>{B.tab=4;bRender();};
+  }
+  if(B.tab===4){
+    T.innerHTML=`<div class="panel"><div class="ph">Sanction, mandate &amp; disbursal</div><div class="pc">
+      <div class="tl done"><div class="dot"></div><div><div class="t">Offer sanctioned · LAN generated</div>
+        <div class="d">Lender core · <span class="mono">GL2681004417</span></div></div></div>
+      <div class="tl done"><div class="dot"></div><div><div class="t">Penny-drop verified</div>
+        <div class="d">Account ending 4417 · name match confirmed</div></div></div>
+      <div class="tl done"><div class="dot"></div><div><div class="t">e-Mandate registered</div>
+        <div class="d">UPI AutoPay · interest debit on the 12th</div></div></div>
+      <div class="tl now"><div class="dot"></div><div><div class="t">Disbursal in progress</div>
+        <div class="d">${fmt(c.elig)} to the customer's verified account</div></div></div>
+      <div class="tl"><div class="dot"></div><div><div class="t">Collateral movement to vault</div>
+        <div class="d">Locker ${B.locker||"—"} · custody record against the loan account</div></div></div>
+      <div class="ok">Status seeded to the platform through the LSP call-back. Daily batch reconciliation runs at 11:00 IST.</div>
+      <button class="btn sm ghost" style="margin-top:13px;width:auto" id="b-done">Back to Leads Hub</button>
+    </div></div>`;
+    $("#b-done").onclick=()=>{B.view="hub";B.tab=2;bRender();};
+  }
+}
+bRender();
+
+/* ================= FIELD ================= */
+const F={view:"today",seg:"list",visit:0,dist:340,checked:false,gross:0,stone:0,karat:"22K",docs:false,dispo:null};
+const VISITS=[
+ {t:"10:30 AM",n:"Lakshmi Venkatesh",a:"12th Main, Indiranagar · 1.2 km",pp:"Declared 62 g · 22K bangles and chain. Balance transfer from another lender at 21%. Speaks Kannada.",sla:"ON TIME",hot:false},
+ {t:"12:15 PM",n:"Imran Sheikh",a:"Shivaji Nagar · 4.6 km",pp:"~30 g · 22K. Working capital for shop — income-generating, credit assessment applies.",sla:"NEXT",hot:false},
+ {t:"3:00 PM",n:"Radha Murthy",a:"Domlur · 2.8 km",pp:"Repeat customer, active loan. New bangles ~25 g. Shortened journey — appraisal only.",sla:"LATER",hot:false}
+];
+function fCalc(){
+  const net=Math.max(0,F.gross-F.stone);
+  const val=net*(FINE[F.karat]||0.916)*RATE_PURE;
+  return {net,val,elig:Math.round(val*LTV/500)*500};
+}
+function fRender(){
+  const b=$("#f-body");
+  if(F.view==="today"){
+    b.innerHTML=`
+      <div class="fhead"><div class="t">Today · 3 visits</div><div class="s">Ravi Kumar · Indiranagar territory · 8.6 km planned</div>
+        <div class="segment"><button class="${F.seg==="list"?"on":""}" data-seg="list">List</button>
+          <button class="${F.seg==="map"?"on":""}" data-seg="map">Map</button></div></div>
+      <div class="pad">
+        ${F.seg==="map"?`<div class="map">
+            <div class="radius" style="width:120px;height:120px;left:120px;top:60px"></div>
+            <div class="pin" style="background:var(--blue);left:170px;top:110px"><span>1</span></div>
+            <div class="pin" style="background:var(--navy);left:70px;top:170px"><span>2</span></div>
+            <div class="pin" style="background:var(--navy);left:250px;top:75px"><span>3</span></div>
+            <div style="position:absolute;bottom:9px;left:9px;background:#fff;border:1px solid var(--line);border-radius:6px;padding:6px 10px;font-size:11px;font-weight:600;color:var(--ink)">Route optimised · saves 22 min</div>
+          </div><div style="height:12px"></div>`:""}
+        ${VISITS.map((v,i)=>`<div class="visit" data-v="${i}">
+          <div class="vt"><span class="mono" style="font-size:11.5px;font-weight:600;color:var(--blue-700)">${v.t}</span>
+            <span class="nm" style="margin-left:6px">${v.n}</span>
+            <span class="sla ${i===0?"b-green":"b-grey"}" style="background:${i===0?"var(--green-50)":"#EEF1F6"};color:${i===0?"var(--green-700)":"var(--ink-2)"}">${v.sla}</span></div>
+          <div class="mt">${v.a}</div></div>`).join("")}
+        <div style="font-size:11.5px;color:var(--muted);margin-top:6px">Tap a visit to open the prep sheet and check in.</div>
+      </div>`;
+    b.querySelectorAll("[data-seg]").forEach(x=>x.onclick=()=>{F.seg=x.dataset.seg;fRender();});
+    b.querySelectorAll("[data-v]").forEach(x=>x.onclick=()=>{F.visit=+x.dataset.v;F.view="visit";F.dist=340;F.checked=false;F.docs=false;F.gross=0;F.stone=0;F.dispo=null;fRender();});
+    return;
+  }
+  const V=VISITS[F.visit], c=fCalc();
+  if(F.view==="visit"){
+    b.innerHTML=`<div class="pad">
+      <button class="backb" data-back>← Today's visits</button>
+      <h2 class="scr">${V.n}</h2>
+      <p class="sub">${V.t} · ${V.a}</p>
+      <div class="prep"><b>Prep sheet</b><br>${V.pp}</div>
+      <div class="card">
+        <div class="rowline"><span>Distance to customer</span><b class="mono" style="color:${F.dist<=100?"var(--green-700)":"var(--red)"}">${F.dist} m</b></div>
+        <div class="rowline"><span>Check-in status</span>
+          <span class="badge ${F.checked?"b-green":"b-amber"}">${F.checked?"Checked in":"Not checked in"}</span></div>
+        <div class="rowline"><span>Geo-fence</span><b>100 m radius</b></div>
+      </div>
+      ${!F.checked?`<div class="warn">The appraisal form stays locked until you are within 100 m of the customer's address. This is recorded against the visit.</div>
+        <button class="btn ghost" data-sim>Simulate arriving at the location</button>
+        <button class="btn" disabled>Check in and start appraisal</button>`:
+        `<div class="ok">Checked in at 10:34 AM · 40 m from the pinned address. Location stamp saved.</div>
+        <button class="btn" data-docs>Verify documents</button>`}
+    </div>`;
+    b.querySelector("[data-back]").onclick=()=>{F.view="today";fRender();};
+    const sim=b.querySelector("[data-sim]"); if(sim) sim.onclick=()=>{F.dist=40;F.checked=true;fRender();};
+    const dc=b.querySelector("[data-docs]"); if(dc) dc.onclick=()=>{F.view="docs";fRender();};
+    return;
+  }
+  if(F.view==="docs"){
+    b.innerHTML=`<div class="pad">
+      <button class="backb" data-back>← Visit</button>
+      <h2 class="scr">Verify documents</h2>
+      <p class="sub">Capture originals. Credit &amp; KYC Ops reviews these in the central queue.</p>
+      ${[["PAN card","Captured · legible"],["Aadhaar","Captured · OTP verified"],["Bank passbook","Captured"],["Customer photo","Captured with location stamp"]].map(d=>
+        `<div class="card" style="margin-bottom:9px"><div style="display:flex;align-items:center;gap:9px">
+          <b style="font-size:13.3px">${d[0]}</b><span class="badge b-green" style="margin-left:auto">Done</span></div>
+          <div style="font-size:11.5px;color:var(--muted);margin-top:4px">${d[1]}</div></div>`).join("")}
+      <div class="note">Offline capture is on. If the network drops, everything above is cached on the device and syncs automatically.</div>
+      <button class="btn" data-app>Start jewellery appraisal</button>
+    </div>`;
+    b.querySelector("[data-back]").onclick=()=>{F.view="visit";fRender();};
+    b.querySelector("[data-app]").onclick=()=>{F.docs=true;F.view="appraise";F.gross=58.4;F.stone=4.2;fRender();};
+    return;
+  }
+  if(F.view==="appraise"){
+    const dev=F.gross>0?(F.stone/F.gross*100):0;
+    b.innerHTML=`<div class="pad">
+      <button class="backb" data-back>← Documents</button>
+      <h2 class="scr">Jewellery appraisal</h2>
+      <p class="sub">Show the customer each weighment as you record it.</p>
+      <label class="f">Purity</label>
+      <div class="chips" id="f-kar">${Object.keys(FINE).map(k=>`<button class="chip ${F.karat===k?"on":""}" data-k="${k}">${k}</button>`).join("")}</div>
+      <label class="f">Gross weight (g)</label>
+      <input class="inp mono" id="f-gross" type="number" step="0.1" value="${F.gross}">
+      <label class="f">Stone / wax deduction (g)</label>
+      <input class="inp mono" id="f-stone" type="number" step="0.1" value="${F.stone}">
+      <div class="valuecard" style="margin-top:15px">
+        <div class="lbl">Eligible at 75% LTV</div>
+        <div class="amt">${fmt(c.elig)}</div>
+        <div class="fine">Net ${c.net.toFixed(1)} g · ${F.karat} · value ${fmt(c.val)} at ₹7,240/g (22K)</div>
+        <div class="ltvbar"><b style="width:75%"></b></div>
+      </div>
+      ${dev>15?`<div class="err"><b>Maker-checker required.</b> Deduction is ${dev.toFixed(1)}% of gross. Branch Manager sign-off needed before the offer can be shown.</div>`:
+        `<div class="ok">Deduction ${dev.toFixed(1)}% of gross — within band. Declared 62 g, appraised ${c.net.toFixed(1)} g net.</div>`}
+      <button class="btn" data-dispo ${dev>15?"disabled":""}>Show offer to customer</button>
+    </div>`;
+    b.querySelector("[data-back]").onclick=()=>{F.view="docs";fRender();};
+    b.querySelectorAll("#f-kar .chip").forEach(x=>x.onclick=()=>{F.karat=x.dataset.k;fRender();});
+    $("#f-gross").onchange=e=>{F.gross=Math.max(1,+e.target.value||F.gross);fRender();};
+    $("#f-stone").onchange=e=>{F.stone=Math.max(0,+e.target.value||0);fRender();};
+    const dp=b.querySelector("[data-dispo]"); if(dp) dp.onclick=()=>{F.view="dispo";fRender();};
+    return;
+  }
+  if(F.view==="dispo"){
+    b.innerHTML=`<div class="pad">
+      <button class="backb" data-back>← Appraisal</button>
+      <h2 class="scr">Close the visit</h2>
+      <p class="sub">One tap. This feeds the funnel and the SLA report.</p>
+      <div class="dgrid">${["Accepted — disbursal","Wants time to decide","Value below expectation","Gold not available","Customer not home","Reschedule"].map(d=>
+        `<button class="dbtn ${F.dispo===d?"on":""}" data-d="${d}">${d}</button>`).join("")}</div>
+      ${F.dispo==="Value below expectation"?`<div class="warn">Expected-vs-appraised gap recorded. This feeds calculator recalibration so the indicative value the customer saw gets more accurate.</div>`:""}
+      ${F.dispo==="Customer not home"?`<div class="warn">Retry ladder armed — reschedule prompt sent to the customer, second attempt auto-scheduled.</div>`:""}
+      ${F.dispo==="Accepted — disbursal"?`<div class="ok">Sent to branch for sanction and disbursal. Gold sealed, tagged and logged for vault movement. Customer notified on WhatsApp.</div>`:""}
+      ${F.dispo?`<button class="btn" data-done>Save and go to next visit</button>`:""}
+    </div>`;
+    b.querySelector("[data-back]").onclick=()=>{F.view="appraise";fRender();};
+    b.querySelectorAll("[data-d]").forEach(x=>x.onclick=()=>{F.dispo=x.dataset.d;fRender();});
+    const dn=b.querySelector("[data-done]"); if(dn) dn.onclick=()=>{F.view="today";fRender();};
+  }
+}
+fRender();
+})();
+
+</script>
+</body>
+</html>
