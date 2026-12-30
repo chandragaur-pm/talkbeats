@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Projects — Talkbeats</title>
+<meta name="description" content="Products and prototypes Chandra Gaur has built: Kibo Money, Ginti, a gold loan origination prototype, restaurant-partner lending, Portfolio Agent and this site.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+
+<!-- Contentsquare / Hotjar -->
+<script src="https://t.contentsquare.net/uxa/6ddab5fcd6267.js" defer></script>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KJLSYR2ZPS"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-KJLSYR2ZPS');
+</script>
+</head>
+<body>
+
+<nav>
+  <div class="wrap nav-inner">
+    <a class="nav-brand" href="/"><b>Talkbeats</b></a>
+    <ul class="nav-links">
+      <li><a href='/'>home</a></li>
+      <li><a href='/case-studies'>case studies</a></li>
+      <li><a class='active' href='/projects/'>projects</a></li>
+      <li><a href='/resources'>resources</a></li>
+      <li><a href='/exercises'>exercises</a></li>
+      <li><a href='/about'>about</a></li>
+      <li><a href='/contact'>contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="post-header">
+  <div class="wrap-narrow">
+    <div class="post-meta"><span>Projects</span></div>
+    <h1 class="post-h1">Things I've built</h1>
+    <p class="post-dek">Live products, clickable prototypes and side projects. Each page covers the objective, what it does, the product decisions behind it and how it was built.</p>
+  </div>
+</header>
+<style>
+.pjx{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin:10px 0 30px}
+.pjx a.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;text-decoration:none;color:inherit}
+.pjx a.card:hover{border-color:var(--blue)}
+.pjx .thumb{height:160px;background:#EEF3F8 center top/cover no-repeat;border-bottom:1px solid var(--line)}
+.pjx .thumb.txt{display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Mono',monospace;font-size:28px;font-weight:600;color:var(--blue)}
+.pjx .in{padding:14px 16px 16px}
+.pjx .k{font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.pjx h3{margin:4px 0 6px!important;font-size:18px!important}
+.pjx p{margin:0;font-size:15px;color:var(--muted)}
+</style><article class="post-body"><div class="pjx"><a class="card" href="/projects/kibo-money"><div class="thumb" style="background-image:url(/projects/img/kibo/home.jpg)"></div><div class="in"><div class="k">Live demo · Pre-launch</div><h3>Kibo Money</h3><p>A loan marketplace for people banks pass by, and the DSAs who serve them. Consent per lender, neutral ranking and a real loan cost calculator.</p></div></a><a class="card" href="/projects/ginti"><div class="thumb txt">Ginti</div><div class="in"><div class="k">Live site</div><h3>Ginti</h3><p>The 2022 assembly election record for 690 seats across five states, seat by seat. Facts only, no projections.</p></div></a><a class="card" href="/projects/gold-loan-origination"><div class="thumb" style="background-image:url(/projects/img/gold/branch.jpg)"></div><div class="in"><div class="k">Clickable prototype</div><h3>Gold loan origination</h3><p>Customer, branch and field journeys for an NBFC gold loan, with live loan-to-value maths and maker-checker controls.</p></div></a><a class="card" href="/projects/merchant-lending"><div class="thumb" style="background-image:url(/projects/img/merchant/matching-lenders.jpg)"></div><div class="in"><div class="k">Clickable prototype</div><h3>Lending to restaurant partners</h3><p>Embedded loans for restaurant partners on a food-delivery platform: pre-filled eligibility, lenders matched for approval, KFS and eSign.</p></div></a><a class="card" href="/projects/portfolio-agent"><div class="thumb txt">Portfolio Agent</div><div class="in"><div class="k">Demo with sample data</div><h3>Portfolio Agent</h3><p>A rule-based screener for my own stock holdings: trend, valuation, quality and exit levels, all computed locally.</p></div></a><a class="card" href="/projects/talkbeats"><div class="thumb" style="background-image:url(/projects/img/talkbeats/home.jpg)"></div><div class="in"><div class="k">This site</div><h3>Talkbeats</h3><p>How this site is built: static pages, GitHub to Netlify, and the Spine framework for PM practice.</p></div></a></div><p>Code for every project is public on <a href="https://github.com/chandragaur-pm" target="_blank" rel="noopener">GitHub</a>, except Portfolio Agent, which runs only on my own machine.</p></article>
+
+<footer id="contact">
+  <div class="wrap">
+    <h2 class="label">Talkbeats</h2>
+    <p class="contact-line beats-line">Let your beats do the talking.</p>
+    <div class="contact-links">
+      <a href='/about'>About</a>
+      <a href='/contact'>Contact</a>
+    </div>
+    <p class="foot-note">© 2026 Talkbeats</p>
+  </div>
+</footer>
+
+<div class="fab-wrap">
+  <div class="fab-menu" id="fabMenu">
+    <a class="fab-item" id="fabEmail" href="mailto:chandragaur.pm@gmail.com" data-email="chandragaur.pm@gmail.com">✉️ <span class="fab-email-label">Email me</span></a>
+    <a class="fab-item" href="https://x.com/chandragaur_pm" target="_blank" rel="noopener">𝕏 Twitter</a>
+  </div>
+  <button class="fab-main" id="fabBtn" aria-label="Contact options">+</button>
+</div>
+<script>
+(function(){
+  var btn=document.getElementById('fabBtn'), menu=document.getElementById('fabMenu'), open=false;
+  btn.addEventListener('click', function(){
+    open=!open; menu.classList.toggle('open', open); btn.textContent = open ? '\u00d7' : '+';
+  });
+  var em=document.getElementById('fabEmail');
+  if(em){
+    em.addEventListener('click', function(){
+      var addr=em.getAttribute('data-email');
+      var lbl=em.querySelector('.fab-email-label');
+      if(navigator.clipboard){
+        navigator.clipboard.writeText(addr).then(function(){
+          lbl.textContent='Address copied';
+          em.classList.add('copied');
+          setTimeout(function(){ lbl.textContent='Email me'; em.classList.remove('copied'); },2000);
+        }).catch(function(){});
+      }
+    });
+  }
+})();
+</script>
+</body>
+</html>
